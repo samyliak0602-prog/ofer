@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<title>Як перестати злитися на близьких і знайти час для себе?</title>
+<meta name="claude:search" content="Інтерактивний калькулятор українською для жінок, які втомилися, зляться на близьких і не мають часу на себе. Людина позначає справи свого тижня, відповідає, що з цього інші можуть робити самі, бачить відсоток і години, проходить коротку вправу й отримує готову фразу, щоб спокійно попросити про допомогу. Фіолетова сторінка з намальованим рюкзаком, самодіагностика «чому все на мені».">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Oswald:wght@500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#2A1B4D;--card:#4B2E83;--gold:#F2C14E;--deep:#B98A1F;--ink:#FFFFFF;--soft:#E4DCF4;--line:#A68FD6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1060px;margin:auto;padding:20px max(4vw,16px) 56px}
+h1,h2,.big,.say{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;line-height:1.15;margin:0 0 14px;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(27px,5vw,38px)}h3{font-size:19px;line-height:1.35;margin:0 0 8px}
+p{margin:0 0 14px;max-width:62ch}
+.top{display:flex;gap:12px;align-items:center;font-size:15px;margin-bottom:20px;min-height:44px}
+.bar{flex:1;height:8px;background:var(--card);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,5vw,52px);align-items:start}
+.pack{position:sticky;top:16px;text-align:center}.pack svg{width:100%;max-width:350px;height:auto;display:block;margin:auto}
+.key{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 18px;font-size:15px}.key span::before{content:"";display:inline-block;width:13px;height:11px;border-radius:50%;background:var(--c);margin-right:7px}
+.card{background:var(--card);border-radius:18px;padding:clamp(18px,3vw,28px);margin-bottom:18px}
+.card>:last-child{margin-bottom:0}
+input,textarea{font:inherit;font-size:17px;width:100%;min-height:48px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+textarea{line-height:1.5;resize:vertical}
+label{font-weight:700;display:block;margin-bottom:6px}
+button{font:inherit;font-weight:700;min-height:50px;padding:10px 24px;border:0;border-radius:14px;background:var(--gold);color:#2A1B4D;cursor:pointer}
+button.q{background:none;color:var(--ink);text-decoration:underline;font-weight:500;padding:8px 4px;min-height:44px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.card :focus-visible{outline-color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chip,.opt{background:var(--bg);color:var(--ink);border:2px solid var(--line);font-weight:500;line-height:1.35;text-align:left}
+.chip{min-height:46px;padding:9px 15px}.opt{display:block;width:100%;padding:13px 16px;margin-bottom:10px}
+.opt small{display:block}
+.on{background:var(--gold)!important;color:#2A1B4D!important;border-color:var(--gold)!important}.on small{color:#2A1B4D}
+.grp{margin-bottom:22px}
+.scale{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px;margin:8px 0}.scale button{padding:4px;text-align:center}
+.ends{display:flex;justify-content:space-between;font-size:15px;gap:20px}
+.big{font-size:clamp(64px,15vw,112px);line-height:1;margin-bottom:8px}
+.say{font-weight:500;font-size:clamp(22px,4vw,29px);line-height:1.28;overflow-wrap:anywhere}
+.ring{height:12px;background:var(--bg);border-radius:9px;overflow:hidden;margin:0 0 16px}.ring i{display:block;height:100%;width:0;background:var(--gold)}
+.hb{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto;gap:10px 14px;align-items:center;margin-bottom:14px}
+.hr{display:contents}.hb .b{display:flex;height:22px;border-radius:6px;overflow:hidden}.hb i{display:block;background:var(--gold)}.hb i.f{background:var(--line)}
+.gold{background:var(--gold);color:#2A1B4D}
+.sig{text-align:center;margin:34px 0}.sig svg{width:104px;height:auto;display:block;margin:0 auto 12px}.sig p{margin:0 auto 6px}
+.err{font-weight:700;margin:12px 0 0}.err:empty{display:none}
+small{color:var(--soft);font-size:14.5px;line-height:1.45;max-width:75ch}main>small,.fine{display:block}
+::placeholder{color:#C9BBE8;opacity:1}
+.st{transition:transform .5s}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.pack{position:static;order:-1}.pack svg{max-width:200px}.sm svg{max-width:120px}.scale{grid-template-columns:repeat(6,minmax(0,1fr))}.hb{display:block}.hr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin-bottom:12px}.hr .b{grid-column:1/3;grid-row:2}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main id="app"></main>
+<script>
+{
+const app=document.getElementById('app'),KEY='riukzak1';
+const blank=()=>({step:0,own:[],it:{},q:0,night:[],give:null,name:'',vy:false,fear:null,w0:null,w1:null,tone:null,msg:null,done:null});
+let S=blank();
+try{const s=JSON.parse(sessionStorage.getItem(KEY));if(s&&s.it)S=s}catch(e){}
+const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}window.claude?.hot?.snapshot?.(()=>S)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const num=h=>String(Math.round(h*10)/10).replace('.',',');
+/* називний: 1 година, 2 години, 5 годин, 14,5 години; родовий (після «із»): із 1 години, із 25 годин */
+const hrs=h=>{h=Math.round(h*10)/10;if(h===.5)return'пів\u00a0години';const a=h%10,b=h%100;return num(h)+'\u00a0'+(h%1?'години':a===1&&b!==11?'година':a>1&&a<5&&(b<12||b>14)?'години':'годин')};
+const hrsG=h=>{h=Math.round(h*10)/10;if(h===.5)return'пів\u00a0години';return num(h)+'\u00a0'+(h%1||(h%10===1&&h%100!==11)?'години':'годин')};
+
+/* [id, група, назва у списку] */
+const G=[['par','Батьки й рідні'],['mate','Чоловік або партнер'],['kid','Діти'],['home','Дім'],['fr','Друзі та знайомі'],['job','Робота'],['me','Для себе']];
+const ITEMS=[
+['p1','par','Записую маму чи тата до лікаря'],
+['p2','par','Розбираюся з їхніми рахунками, паперами, покупками'],
+['p3','par','Мирю рідних, коли посваряться'],
+['m1','mate','Нагадую йому про його ж справи'],
+['m2','mate','Шукаю його речі, документи, номери телефонів'],
+['m3','mate','Сама думаю про подарунки, поїздки, гостей'],
+['k1','kid','Роблю уроки разом із дитиною або за неї'],
+['k2','kid','Збираю за дітьми речі й посуд'],
+['k3','kid','Вирішую справи дорослих дітей'],
+['j1','job','Доробляю за колег, бо так швидше'],
+['j2','job','Відповідаю на робоче ввечері й у вихідні'],
+['j3','job','Організовую збори, свята, подарунки, бо більше нікому'],
+['f1','fr','Розв’язую проблеми подруг'],
+['f2','fr','Виручаю, підвожу, роблю послуги'],
+['h1','home','Готую і купую продукти'],
+['h2','home','Прибираю, перу'],
+['h3','home','Доглядаю малу дитину або хвору людину'],
+['s1','me','Прогулянка, спорт'],['s2','me','Просто відпочивала'],['s3','me','Своє навчання або своя справа'],['s4','me','Зустрічі з тими, з ким мені добре']];
+const all=()=>[...ITEMS,...S.own.map((t,i)=>['o'+i,'own',t])];
+const get=id=>all().find(x=>x[0]===id);
+const picked=()=>all().filter(x=>S.it[x[0]]);
+const HOURS=[[.5,'пів години'],[1,'1 година'],[2,'2 години'],[4,'4 години'],[7,'7 годин'],[10,'10 годин'],[15,'15 і більше']];
+const WHOSE=[['can','Так, ця людина може сама, але роблю я','Мама, чоловік, доросла дитина або колега здатні на це й без мене.'],['both','Так, це потрібно всім, але все на мені','До прикладу, їжа, прибирання, подарунки рідним.'],['need','Ні, без мене ця людина не впорається','Мала дитина або тяжкохвора людина.'],['mine','Ні, це моя особиста справа','Це потрібно мені, або я сама хочу це робити.']];
+/* чуже: повністю, якщо людина може сама; наполовину, якщо справа спільна */
+const part=o=>o.w==='can'?1:o.w==='both'?.5:0;
+function calc(){let t=0,f=0,me=0;const g={};for(const x of picked()){const o=S.it[x[0]];if(!o.h)continue;const c=o.h*part(o);t+=o.h;f+=c;if(x[1]==='me')me+=o.h;const k=x[1];(g[k]??=[0,0]);g[k][0]+=o.h;g[k][1]+=c}
+ const o=S.give&&S.it[S.give],gv=o?o.h*part(o):0,pc=(a,b)=>b?Math.round(a/b*100):0;
+ return{t,f,me,g,gv,pct:pc(f,t),after:pc(f-gv,t-gv)}}
+const foreign=()=>picked().filter(x=>part(S.it[x[0]])>0).sort((a,b)=>{const p=S.it[a[0]],q=S.it[b[0]];return p.h*part(p)-q.h*part(q)});
+
+/* ---------- рюкзак ---------- */
+function pack(out){const st=picked().map(x=>({id:x[0],o:S.it[x[0]]}));const inn=st.filter(s=>!(out&&s.id===S.give)).sort((a,b)=>(b.o.h||1)-(a.o.h||1));
+ const X=74,W=172,B=318,H=172;let k=46,pos;
+ for(;k>6;k*=.93){pos=[];let y=0,x=0,rh=0,ok=true;for(const s of inn){const w=Math.max(16,Math.min(W*.8,Math.sqrt(s.o.h||1)*k)),h=w*.72;if(x+w>W){y+=rh*.9;x=0;rh=0}pos.push([x,y,w,h,s]);x+=w+1;rh=Math.max(rh,h);if(y+h>H)ok=false}if(ok)break}
+ const rows={};pos.forEach(p=>{(rows[p[1]]??=[]).push(p)});for(const r of Object.values(rows)){const e=r.at(-1),sh=(W-(e[0]+e[2]))/2;r.forEach(p=>p[0]+=sh)}
+ const stone=(x,y,w,h,s)=>{const f=s.o.w&&part(s.o)>0,c=!s.o.w?'#CDBDEB':f?'#A68FD6':'#F2C14E',d=!s.o.w?'#AF9BD6':f?'#7E63B8':'#B98A1F';
+  return`<g class="st"><path d="M${x+w*.04} ${y+h*.62}Q${x} ${y+h*.2} ${x+w*.34} ${y+h*.04}Q${x+w*.74} ${y-h*.06} ${x+w*.94} ${y+h*.34}Q${x+w*1.03} ${y+h*.8} ${x+w*.76} ${y+h}L${x+w*.2} ${y+h}Q${x+w*.08} ${y+h*.92} ${x+w*.04} ${y+h*.62}Z" fill="${d}"/><path d="M${x+w*.1} ${y+h*.5}Q${x+w*.1} ${y+h*.2} ${x+w*.38} ${y+h*.1}Q${x+w*.7} ${y+h*.03} ${x+w*.84} ${y+h*.34}Q${x+w*.86} ${y+h*.62} ${x+w*.6} ${y+h*.68}Q${x+w*.2} ${y+h*.74} ${x+w*.1} ${y+h*.5}Z" fill="${c}"/></g>`};
+ const g=out&&S.give?{id:S.give,o:S.it[S.give]}:null,gw=g?Math.max(24,Math.min(62,Math.sqrt(g.o.h)*k)):0;
+ const r=calc(),n=st.length;
+ return`<svg viewBox="0 0 ${g?390:320} 350" role="img" aria-label="Рюкзак. Справ усередині: ${n}${g?', одна лежить поруч':''}">
+ <ellipse cx="${g?195:160}" cy="336" rx="${g?185:140}" ry="11" fill="#1C1136"/>
+ <path d="M118 62Q118 14 160 14Q202 14 202 62" fill="none" stroke="#7E63B8" stroke-width="13"/>
+ <path d="M54 160Q18 190 26 262Q30 306 58 316L62 292Q46 270 50 232Z" fill="#6A48A8"/><path d="M266 160Q302 190 294 262Q290 306 262 316L258 292Q274 270 270 232Z" fill="#553690"/>
+ <path d="M52 134Q52 48 160 48Q268 48 268 134L274 306Q274 334 246 334L74 334Q46 334 46 306Z" fill="#6A48A8"/>
+ <path d="M62 142L258 142L262 304Q262 324 242 324L78 324Q58 324 58 304Z" fill="#1C1136"/>
+ ${pos.map(p=>stone(X+p[0],B-p[1]-p[3],p[2],p[3],p[4])).join('')}
+ <path d="M52 134Q52 48 160 48Q268 48 268 134Q214 158 160 158Q106 158 52 134Z" fill="#8462C4"/><path d="M52 134Q106 158 160 158Q214 158 268 134L268 142Q214 168 160 168Q106 168 52 142Z" fill="#3A2369"/>
+ <rect x="147" y="138" width="26" height="42" rx="7" fill="#F2C14E"/><rect x="154" y="152" width="12" height="16" rx="3" fill="#B98A1F"/>
+ ${g?stone(338-gw/2,334-gw*.72,gw,gw*.72,g):''}</svg>${n&&S.step?'<div class="key"><span style="--c:#F2C14E">моє</span><span style="--c:#A68FD6">роблю за інших</span></div>':`<div class="key">${n?'Справ за тиждень: '+n:'Позначте першу справу'}</div>`}`}
+
+/* ---------- практика і фрази ---------- */
+const FEAR=[['Ніхто не ображається','Так, удома тихо. Тільки втома й образа лишаються у вас. Людина може спершу надутися, бо звикла, що це робите ви. Це не означає, що ви вчинили погано.','ніхто не ображався. А тепер можна спокійно сказати «мені важко» і не злитися мовчки біля раковини.'],
+['Буде зроблено так, як треба','Погодьтеся, у вас це справді виходить добре. В іншої людини спершу буде гірше, і це окей. Навчитися можна, тільки коли робиш без підказок.','усе виходило як треба. А тепер щось зроблять не по-вашому, зате без вас. І кава цього разу не вистигне.'],
+['Мені так спокійніше','Не треба хвилюватися, чи впораються без вас. А згадайте одну складну ситуацію, з якою ця людина впоралася сама. Було ж таке?','ви точно знали, що все зроблено. А тепер ви побачите, що дещо виходить і без вас. І список справ у голові стане коротшим.'],
+['Я для них хороша','Приємно чути «що б ми без тебе робили». Але ви хороша й тоді, коли кажете «ні». Попросити дорослу людину зробити своє це не егоїзм.','приємно бути хорошою для інших. А тепер лишатимуться сили бути хорошою і для себе.'],
+['Я відчуваю, що потрібна','Це дуже чесна відповідь. Згадайте, з ким вам добре просто пити чай. Ця людина нічого для вас не робить, а вам із нею тепло. З вами теж може бути добре просто так.','ви відчували, що потрібні. А тепер із близькими можна просто побути, а не тільки щось для них робити.']];
+/* що можна зробити зі звільненими годинами на тиждень */
+const FREE=h=>h<=1?'Це довга прогулянка або ванна, з якої вас ніхто не кличе, і так щотижня.':h<=4?'Це вільний вечір щотижня: серіал, подруга або просто міцний сон.':'Це майже цілий вихідний щотижня, коли ви нікому нічого не винні.';
+const pick=(s,v)=>s.replace(/\{([^|}]*)\|([^}]*)\}/g,(_,a,b)=>v?b:a);
+const TONES=['М’яко','Коротко','Попросити про розмову'];
+/* слова для розмови: [справа самої людини, спільна справа («сама»), прохання, 2: впораєшся + підкажу, 1: впораєшся, прохання для спільної]; {ти|ви} підставляється у фразу */
+const quo=t=>{t=t.trim();return t.endsWith('.')?'«'+t.slice(0,-1)+'».':'«'+t+'»'};
+const SAY={p1:['записувати {тебе|вас} до лікарів','записувати батьків до лікарів','{Запишись|Запишіться}, будь ласка, цього разу без мене.',2],
+p2:['вести {твої|ваші} рахунки, папери й покупки','вести батьківські рахунки, папери й покупки','{Візьми|Візьміть}, будь ласка, це на себе.',2],
+p3:['мирити {тебе|вас} з рідними','мирити всіх у родині','{Поговори|Поговоріть} з ними, будь ласка, без мене.',1,'Цього разу {поговори|поговоріть} з ними {ти|ви}, будь ласка.'],
+m1:['нагадувати {тобі|вам} про {твої|ваші} справи','пам’ятати про все за двох','{Постав|Поставте} собі, будь ласка, нагадування в телефоні.',0],
+m2:['шукати {твої|ваші} речі й документи','шукати речі й документи','{Давай|Давайте} знайдемо для них одне місце, а далі {шукай|шукайте}, будь ласка, без мене.',0],
+m3:['','думати про подарунки, поїздки й гостей','{Візьми|Візьміть}, будь ласка, щось одне з цього на себе.',0],
+k1:['робити за {тебе|вас} уроки','робити з дітьми уроки','{Спробуй|Спробуйте} спершу без мене, а я потім перевірю.',1],
+k2:['збирати за {тобою|вами} речі й посуд','збирати за дітьми речі й посуд','{Прибирай|Прибирайте}, будь ласка, за собою.',0],
+k3:['вирішувати {твої|ваші} справи','вирішувати справи дітей','{Спробуй|Спробуйте}, будь ласка, розібратися без мене.',2],
+j1:['доробляти за {тебе|вас} роботу','доробляти роботу за інших','{Дороби|Доробіть} її, будь ласка, цього разу без мене.',2],
+j2:['відповідати на робочі повідомлення ввечері й у вихідні','відповідати на робочі повідомлення ввечері й у вихідні','{Пиши|Пишіть} мені, будь ласка, у робочий час, і я відповім.',0,'{Давай|Давайте} домовимося, хто й коли відповідає.'],
+j3:['','організовувати збори, свята й подарунки','{Візьми|Візьміть}, будь ласка, на себе наступне свято.',2],
+f1:['розв’язувати {твої|ваші} проблеми','розв’язувати проблеми подруг','Я {тебе|вас} вислухаю, а вирішувати {тобі|вам}.',1,'{Допоможи|Допоможіть} їм, будь ласка, цього разу й {ти|ви}.'],
+f2:['щоразу {тебе|вас} виручати','всіх виручати й підвозити','{Попроси|Попросіть}, будь ласка, цього разу когось іншого.',0],
+h1:['','готувати й купувати продукти','{Візьми|Візьміть}, будь ласка, на себе вечерю хоча б двічі на тиждень.',0],
+h2:['','прибирати й прати','{Візьми|Візьміть}, будь ласка, на себе прання або прибирання.',0],
+h3:['','доглядати рідних','{Побудь|Побудьте} із ними, будь ласка, хоча б один вечір на тиждень.',0]};
+function phrase(){const x=get(S.give),b=S.it[S.give].w==='both',n=S.name.trim().replace(/[.,!:;]+$/,''),hi=n?n+', ':'';
+ const v=SAY[x[0]]||['','робити ось це: '+x[2].trim().replace(/[.,!?:;]+$/,'').replace(/^./u,c=>c.toLowerCase()),'{Візьми|Візьміть}, будь ласка, це на себе.',2],solo=b||!v[0],a=solo?v[1]:v[0];
+ const ok=v[3]?' Я знаю, що {ти впораєшся|ви впораєтеся}.':'',help=v[3]===2?' Якщо щось буде незрозуміло, {запитай|запитайте}, я підкажу.':'';
+ const T=[`я дуже втомилася і більше не можу ${solo?'сама ':''}${a}. `+(b?v[4]||'{Давай|Давайте} поділимо це порівну. {Обери|Оберіть}, будь ласка, що {береш|берете} на себе з цього тижня.':v[2]+ok+help),
+  `з цього тижня я більше не буду ${solo?'сама ':''}${a}. `+(b?v[4]||'{Давай|Давайте} ділити це порівну.':v[2]+ok),
+  `я дуже втомилася, і мені важко ${solo?'самій ':''}${a}. Хочу поговорити, як нам зробити інакше. Коли {тобі|вам} зручно: сьогодні чи завтра?`];
+ let t=pick(hi+T[S.tone],S.vy);return t[0].toUpperCase()+t.slice(1)}
+const scale=(sel,k)=>`<div class="scale">${[...Array(11).keys()].map(i=>`<button class="chip ${sel===i?'on':''}" data-${k}="${i}" aria-label="${i} з 10">${i}</button>`).join('')}</div><div class="ends"><span>0: спокійно</span><span>10: аж закипаю</span></div>`;
+const NAMES=['Ваш тиждень','Хто ще може','Одна справа','Перед розмовою','Що сказати','Результат'];
+
+/* ---------- екрани ---------- */
+const V=[
+()=>`<div class="two"><div><h1>Як перестати злитися на&nbsp;близьких і знайти час для себе?</h1><p>«Мам, а де мої кросівки?» «А що в нас на вечерю?» «Запиши мене до лікаря, у тебе це краще виходить». І ви робите. А всередині закипає: «Чому знову я?» Тоді зриваєтеся через якусь дрібничку, а ввечері лежите й картаєте себе.</p><p>За 10 хвилин ви зрозумієте, звідки береться ця злість. Побачите, скільки годин на тиждень можна забрати собі. І матимете готову фразу, щоб попросити про допомогу спокійно, без крику й сварки.</p>
+<p><b>Позначте все, що ви робили минулого тижня.</b> Свою основну роботу не рахуйте.</p>
+${G.map(g=>`<div class="grp"><h3>${g[1]}</h3><div class="row">${ITEMS.filter(x=>x[1]===g[0]).map(x=>`<button class="chip ${S.it[x[0]]?'on':''}" aria-pressed="${!!S.it[x[0]]}" data-i="${x[0]}">${x[2]}</button>`).join('')}</div></div>`).join('')}
+<div class="grp"><h3><label for="own">Робили ще щось? Допишіть</label></h3>${S.own.length?`<div class="row" style="margin-bottom:10px">${S.own.map((t,i)=>`<button class="chip ${S.it['o'+i]?'on':''}" aria-pressed="${!!S.it['o'+i]}" data-i="o${i}">${esc(t)}</button>`).join('')}</div>`:''}<div class="row"><input id="own" maxlength="60" style="flex:1 1 220px" placeholder="до прикладу: вигул сусідського собаки"><button id="add">Додати</button></div></div>
+<button id="go">Далі</button><p class="err" id="err" role="alert"></p><p style="margin-top:16px"><small>Ваші відповіді нікуди не надсилаються, вони лишаються у вашому браузері.</small></p></div><div class="pack" id="pk">${pack()}</div></div>`,
+()=>{const L=picked();if(S.q>=L.length)return`<div class="two"><div><h2>Про що ви думаєте, коли вже лягли?</h2><p>Позначте те, що крутиться в голові й не дає відпочити. Якщо такого немає, натисніть «Далі».</p>${L.filter(x=>x[1]!=='me').map(x=>`<button class="opt ${S.night.includes(x[0])?'on':''}" aria-pressed="${S.night.includes(x[0])}" data-n="${x[0]}">${esc(x[2])}</button>`).join('')}<button id="go" style="margin-top:8px">Далі</button></div><div class="pack sm">${pack()}</div></div>`;
+ const x=L[S.q],o=S.it[x[0]];return`<div class="two"><div><p>Справа ${S.q+1} з ${L.length}</p><h2>${esc(x[2])}</h2><div class="card"><h3>Скільки часу на це пішло за тиждень?</h3><div class="row">${HOURS.map(h=>`<button class="chip ${o.h===h[0]?'on':''}" data-h="${h[0]}">${h[1]}</button>`).join('')}</div></div>
+${x[1]==='me'?'':`<div class="card" id="wh" ${o.h?'':'hidden'}><h3>Чи міг би хтось робити це замість вас?</h3>${WHOSE.map(w=>`<button class="opt ${o.w===w[0]?'on':''}" data-w="${w[0]}"><b>${w[1]}</b><small>${w[2]}</small></button>`).join('')}</div>`}</div><div class="pack sm">${pack()}</div></div>`},
+()=>{const F=foreign(),r=calc();return`<div class="two"><div><h2>${r.pct}% вашого часу йде на те, що інші можуть зробити самі</h2><p>Це ${hrs(r.f)} із ${hrsG(r.t)} на тиждень. Міняти все одразу не треба, досить однієї дрібнички. <b>Оберіть одну справу, яку ви більше не хочете робити самі.</b> Зверху ті, що забирають найменше часу, з них почати найлегше.</p>
+${F.map((x,i)=>{const o=S.it[x[0]];return`<button class="opt ${S.give===x[0]?'on':''}" data-g="${x[0]}"><b>${esc(x[2])}</b><small>${hrs(o.h)} на тиждень${o.w==='both'?', половину може взяти хтось інший':''}${i===0?'. З цього легко почати':''}</small></button>`}).join('')}
+<div id="who" ${S.give?'':'hidden'}><div class="card"><label for="nm">Хто робитиме це замість вас?</label><input id="nm" maxlength="40" autocomplete="off" value="${esc(S.name)}" placeholder="напишіть, як звертаєтеся: Мамо, Андрію"><p style="margin:14px 0 8px">Ви звертаєтеся до цієї людини на «ти» чи на «ви»? Якщо людей кілька, до прикладу діти, оберіть «ви».</p><div class="row"><button class="chip ${S.vy?'':'on'}" data-v="0">ти</button><button class="chip ${S.vy?'on':''}" data-v="1">ви</button></div></div><button id="go">Далі</button></div></div><div class="pack sm">${pack()}</div></div>`},
+()=>{const x=get(S.give),n=S.name.trim();return`<h2>Коротка вправа перед розмовою</h2><p>Ви обрали: «${esc(x[2])}». Знаєте, як буває: довго мовчимо, а потім просимо вже криком. І це окей, ви просто втомилися. Після цієї вправи сказати спокійно буде легше.</p>
+<div class="card"><h3>Наскільки вас злить, що це знову на вас?</h3>${scale(S.w0,'a')}</div>
+<div class="card" ${S.w0==null?'hidden':''}><h3>Чому вам зручніше зробити це самій?</h3><p>Питання дивне, знаю. Але якби це давало тільки втому, ви б давно перестали. Оберіть найближче.</p>${FEAR.map((f,i)=>`<button class="opt ${S.fear===i?'on':''}" data-f="${i}">${f[0]}</button>`).join('')}${S.fear!=null?`<p style="margin-top:14px">${FEAR[S.fear][1]}</p>`:''}</div>
+<div class="card" ${S.fear==null?'hidden':''}><h3>Візьміть у руки щось відчутне: книжку, сумку, пляшку води</h3><p>Уявіть, що ця річ і є та сама справа. Беріть не важке. Якщо болять руки чи спина, просто уявіть її в руках.</p><p class="say" id="ps">Коли будете готові, натисніть кнопку. Це 45 секунд.</p><div class="ring"><i id="pr"></i></div><button id="start">Почати</button></div>
+<div class="card" ${S.fear==null?'hidden':''} id="aft"><h3>Подумайте про цю справу ще раз. Наскільки вас це злить тепер?</h3>${scale(S.w1,'b')}</div>`},
+()=>`<h2>Ось що можна сказати</h2><p>З цими словами ви попросите спокійно, без крику й довгих пояснень. Оберіть, як вам легше. Текст можна змінити під себе.</p>
+<div class="row" style="margin-bottom:14px">${TONES.map((t,i)=>`<button class="chip ${S.tone===i?'on':''}" data-t="${i}">${t}</button>`).join('')}</div>
+<div class="card"><label for="msg">Надішліть це повідомленням або скажіть уголос</label><textarea id="msg" rows="6" maxlength="600">${esc(S.msg)}</textarea><div class="row" style="margin-top:12px"><button id="cm">Скопіювати</button><span id="ok" role="status"></span></div></div>
+${S.it[S.give].h>=4?'<p>На це йде багато вашого часу, тому краще спершу поговорити. Люди звикли, що це робите ви, і одразу перебудуватися їм буде важко.</p>':''}
+<h3>Коли ви це скажете?</h3>${['Уже надсилаю','Скажу сьогодні ввечері','Сьогодні ще не готова'].map((t,i)=>`<button class="opt" data-d="${i}">${t}</button>`).join('')}
+<small class="fine">Якщо людина може відповісти погрозами чи силою, не починайте з цієї розмови. Спершу подбайте про безпеку і підтримку.</small>`,
+()=>result()];
+
+function result(){const r=calc(),x=S.give&&get(S.give),none=!r.f;
+ const lead=none?'Ви робите лише те, що справді ваше або що без вас ніяк. Якщо ви все одно втомлюєтеся і злитеся, можливо, справ просто забагато для однієї людини.':r.pct<20?'За інших ви робите небагато. Але й ці години можуть бути вашими.':r.pct<45?'Чимало ваших сил іде на те, що інші могли б робити самі. А на себе їх часто вже не лишається. Ось звідки ця злість.':'Майже половину часу або й більше ви робите за інших. Не дивно, що ви злитеся на близьких. З вами все окей, просто на вас забагато.';
+ const gs=[...G,['own','Інше']].filter(g=>r.g[g[0]]&&g[0]!=='me'),mx=Math.max(...gs.map(g=>r.g[g[0]][0]),1);
+ const top=gs.filter(g=>r.g[g[0]][1]>0).sort((a,b)=>r.g[b[0]][1]-r.g[a[0]][1])[0];
+ const nf=S.night.filter(i=>S.it[i]&&part(S.it[i])>0).length,d=S.w0-S.w1;
+ const sh=d>0?`Було ${S.w0}, стало ${S.w1}. Справа ще та сама, але говорити про неї ви вже зможете спокійніше.`:d===0?`Було ${S.w0}, лишилося ${S.w1}. Так теж буває. Чарівної таблетки немає, за один раз відпускає не завжди.`:`Було ${S.w0}, стало ${S.w1}. Так буває, коли нарешті помічаєш, як сильно втомилася. Не змушуйте себе сьогодні.`;
+ const act=['Ви це зробили. Якщо людина промовчить або здивується, не кидайтеся знову робити все самі. Дайте їй кілька днів.','Скопіюйте текст і поставте нагадування на вечір. Досить навіть одного речення.','І це окей. Головне, не сваріть себе. Збережіть текст на потім. А поки хоча б один раз не кидайтеся робити це першою і подивіться, що буде.'][S.done];
+ return`<div class="two"><div><h2>${none?'Ви не робите за інших того, що вони можуть самі':'Стільки вашого часу йде на те, що інші можуть зробити самі'}</h2><div class="big" id="pc">${r.pct}%</div>${none?'':`<p>${hrs(r.f)} із ${hrsG(r.t)} за тиждень.</p>`}<p>${lead}</p>${x?`<p><b>Якщо обрану справу візьме на себе хтось інший, буде ${r.after}%.</b> У вас звільниться приблизно ${hrs(r.gv*4)} на місяць. ${FREE(r.gv)}</p>`:''}${nf?`<p>А ще ви лежите й думаєте, чи хтось щось не забув (таких справ: ${nf}). Це теж забирає сили, хоч у години воно не потрапляє.</p>`:''}</div><div class="pack" style="position:static">${pack(!!x)}</div></div>
+${gs.length?`<div class="card"><h2>${none?'Ваш тиждень':'На кого йде найбільше вашого часу'}</h2><div class="hb">${gs.map(g=>{const[a,f]=r.g[g[0]];return`<div class="hr"><span>${g[1]}</span><div class="b" style="width:${Math.max(6,a/mx*100)}%"><i style="width:${(a-f)/a*100}%"></i><i class="f" style="width:${f/a*100}%"></i></div><b>${hrs(a)}</b></div>`}).join('')}</div>${top?`<p>Найбільше робите за інших тут: <b>${top[1].toLowerCase()}</b>. ${top[0]==='par'?'Коли ми робимо за батьків те, що вони можуть самі, ми ніби стаємо батьками для своїх батьків. А на власне життя сил уже бракує.':'Інші звикли, що це робите ви. А тепер подивіться в себе: з якого стану ви це робите? Бо хочете допомогти чи бо страшно, що без вас не впораються?'}</p>`:''}<p>${r.me?`Ваш час на себе за тиждень: ${hrs(r.me)}. ${r.me<r.f?'Це менше, ніж пішло на справи за інших.':'Бережіть цей час.'}`:'На себе за цей тиждень ви не позначили нічого. Нехай перша вільна година буде вашою: сон, прогулянка, кава в тиші.'}</p></div>`:''}
+${x?`<div class="card"><h2>З чого ви починаєте</h2><p><b>${esc(x[2])}</b></p><p class="say">${esc(quo(S.msg))}</p>${S.fear!=null?`<p><b>Що ви виграєте.</b> Робити самій було зручно: ${FEAR[S.fear][2]}</p>`:''}<p>${act}</p><p>${sh}</p><div class="row"><button id="copy">Скопіювати мій результат</button><span id="ok" role="status"></span></div></div>`:''}
+<div class="card gold"><h2>${none?'Чому так важко просто відпочити?':'А якщо злість знову повернеться?'}</h2><p>${none?'Буває, що справи справді ваші, а сил на них уже немає.':'Одна розмова дає трохи вільного часу. Але буває, що справ уже менше, а всередині все одно кипить.'} Подивіться, чи є тут щось про вас:</p>
+<ul style="margin:0 0 16px;padding-left:22px"><li style="margin-bottom:6px">Зриваєтеся на дітей, а потім лежите й картаєте себе.</li><li style="margin-bottom:6px">Чоловік відпочиває на дивані, а вас це аж трусить.</li><li style="margin-bottom:6px">Кажете «так», а всередині все кричить «ні».</li><li style="margin-bottom:6px">Мама щось скаже, і настрою немає до вечора.</li><li style="margin-bottom:6px">Нарешті сіли відпочити, а в голові: «Ти гаєш час».</li></ul>
+<p><b>Із цим можна прийти до мене на особисту консультацію.</b> Візьмемо одну ситуацію, яка болить найбільше, і подивимося, де вона почалася. Буває, що ми робимо все самі, бо так жила мама, а до неї бабуся. А буває, що колись у дитинстві ми навчилися бути зручними, щоб нас любили.</p>
+<p><b>Що ви отримаєте:</b></p>
+<ul style="margin:0 0 16px;padding-left:22px"><li style="margin-bottom:6px">Побачите, що у вашому житті справді ваше, а що ви повторюєте за мамою чи бабусею. І зможете жити інакше, не перестаючи їх любити.</li><li style="margin-bottom:6px">Повернете собі себе: свої бажання, свій голос, своє «я так хочу».</li><li style="margin-bottom:6px">Відчуєте свою цінність і без списку зроблених справ. І рідні будуть поруч не тому, що їм так зручно, а тому, що вибирають саме вас.</li></ul>
+<p>І тоді вам знову захочеться бути поруч із близькими, а не ховатися від них у ванній.</p>
+<p><b>Як це відбувається.</b> Зустрічаємося в Zoom приблизно на півтори години. Я працюю через проєктивні методики за допомогою метафоричних карт. Тільки ви, я і ваша підсвідомість. І ви побачите те, що словами пояснити важко.</p>
+<p><b>Скільки зустрічей потрібно?</b> Залежить від того, на яку глибину ви готові піти. Уже одна зустріч допоможе вирішити одну конкретну проблему, до прикладу сказати мамі «ні» без провини. Часом достатньо однієї-двох. А якщо ви хочете серйозних, кардинальних змін, то, швидше за все, це буде довша робота, крок за кроком. Деталі розповім у директі.</p>
+<p>Про кордони ви, мабуть, уже читали. І все розуміли. А потім дзвонила мама, і все було як раніше. Тому на зустрічі ми не розбираємо теорію. Ви проживаєте інший досвід, і вже з нього говорите й дієте. Ви стільки років дбаєте про інших. Ці півтори години будуть тільки про вас.</p>
+<p><b>Напишіть мені в директ слово <b>«КОНСУЛЬТАЦІЯ»</b>.</b> Вартість зустрічі 150&nbsp;євро. Я відповім, і ми домовимося про зручний для вас час. Залишилися питання? Пишіть їх туди ж.</p></div>
+<div class="sig"><svg aria-hidden="true" viewBox="0 0 120 100"><defs><linearGradient id="lsA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7D77F"/><stop offset="1" stop-color="#B58CE6"/></linearGradient><linearGradient id="lsB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7D77F"/><stop offset="1" stop-color="#B58CE6"/></linearGradient></defs><path d="M58 48 C 40 10, 8 4, 6 26 C 4 44, 30 52, 58 50 Z" fill="url(#lsB)"/><path d="M62 48 C 80 10, 112 4, 114 26 C 116 44, 90 52, 62 50 Z" fill="url(#lsA)"/><path d="M58 52 C 34 56, 22 76, 34 86 C 44 94, 56 74, 58 56 Z" fill="url(#lsB)" opacity=".85"/><path d="M62 52 C 86 56, 98 76, 86 86 C 76 94, 64 74, 62 56 Z" fill="url(#lsA)" opacity=".85"/><rect x="57" y="34" width="6" height="50" rx="3" fill="#F2C14E"/><path d="M59 35 C 54 22, 50 18, 44 16 M61 35 C 66 22, 70 18, 76 16" stroke="#F2C14E" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><p class="say">В любові та з вірою тримаймося в гаразді</p><p><b>Леся Самуляк</b></p></div>
+<small class="fine">Як ми рахуємо: якщо людина може робити це сама, враховуємо весь час. Якщо справа спільна, то половину. Беремо лише те, що ви позначили. Це не науковий тест і не діагноз. Калькулятор не замінює психотерапію.</small>
+<p style="margin-top:14px"><button class="q" id="again">Пройти спочатку</button></p>`}
+
+function summary(){const r=calc();return`На те, що інші можуть зробити самі, в мене йде ${r.pct}% часу (${hrs(r.f)} із ${hrsG(r.t)} за тиждень)\nПочинаю з цього: ${get(S.give)[2]}\nЯкщо це робитиму не я, буде ${r.after}%\nНаскільки це злить: було ${S.w0}, стало ${S.w1}\nЩо я скажу: ${quo(S.msg)}`}
+
+/* ---------- керування ---------- */
+let timer=null;
+const go=n=>{clearInterval(timer);S.step=n;save();draw();scrollTo(0,0)};
+const stay=f=>{const y=scrollY;clearInterval(timer);f();save();draw();scrollTo(0,y)};
+async function copy(t,id){const ok=document.getElementById('ok');try{await navigator.clipboard.writeText(t);ok.textContent='Скопійовано'}catch(e){let b=document.getElementById('txt')||(id&&document.getElementById(id));if(!b){b=document.createElement('textarea');b.id='txt';b.rows=6;b.readOnly=true;b.value=t;ok.parentNode.after(b)}b.focus();b.select();ok.textContent='Текст виділено, скопіюйте його'}}
+function back(){if(S.step===1&&S.q>0){S.q--;go(1)}else if(S.step===5&&!S.give)go(1);else go(S.step-1)}
+function draw(){const n=S.step,$=i=>document.getElementById(i),on=(k,f)=>app.querySelectorAll('[data-'+k+']').forEach(b=>b.onclick=()=>f(b.dataset[k]));
+ app.innerHTML=`<div class="top">${n?'<button class="q" id="back">Назад</button>':''}<div class="bar"><i style="width:${(n+1)/6*100}%"></i></div><span>${n+1} з 6: ${NAMES[n]}</span></div>`+V[n]();
+ if(n)$('back').onclick=back;
+ if(n===0){on('i',i=>{const b=app.querySelector(`[data-i="${i}"]`);if(S.it[i]){delete S.it[i];S.night=S.night.filter(z=>z!==i);if(S.give===i)S.give=null}else S.it[i]=get(i)[1]==='me'?{w:'mine'}:{};b.classList.toggle('on',!!S.it[i]);b.setAttribute('aria-pressed',!!S.it[i]);$('err').textContent='';save();$('pk').innerHTML=pack()});
+  const add=()=>{const t=$('own').value.trim();if(!t)return $('own').focus();stay(()=>{S.own.push(t);S.it['o'+(S.own.length-1)]={}})};$('add').onclick=add;$('own').onkeydown=e=>{if(e.key==='Enter')add()};
+  $('go').onclick=()=>{if(picked().filter(x=>x[1]!=='me').length<3){$('err').textContent='Позначте щонайменше три справи, не рахуючи розділу «Для себе». Інакше результат буде неточний.';return}S.q=0;go(1)}}
+ if(n===1){const L=picked();if(S.q<L.length){const x=L[S.q],o=S.it[x[0]];const next=()=>{S.q++;if(S.q>=L.length)S.q=L.length;go(1)};
+   on('h',h=>{if(x[1]==='me'){o.h=+h;next()}else stay(()=>{o.h=+h})});on('w',w=>{o.w=w;if(!part(o)&&S.give===x[0])S.give=null;next()})}
+  else{on('n',i=>stay(()=>{S.night=S.night.includes(i)?S.night.filter(z=>z!==i):[...S.night,i]}));$('go').onclick=()=>{if(foreign().length)go(2);else{S.give=null;go(5)}}}}
+ if(n===2){on('g',g=>stay(()=>{if(S.give!==g){S.give=g;S.w0=S.w1=S.fear=S.tone=S.msg=S.done=null}}));
+  $('nm').oninput=e=>{S.name=e.target.value;S.msg=null;save()};on('v',v=>stay(()=>{S.vy=v==='1';S.msg=null}));$('go').onclick=()=>go(3)}
+ if(n===3){on('a',a=>stay(()=>{S.w0=+a}));on('f',f=>stay(()=>{S.fear=+f}));
+  on('b',b=>{S.w1=+b;if(S.tone==null)S.tone=S.it[S.give].h>=4?2:0;if(S.msg==null)S.msg=phrase();go(4)});
+  const u=S.vy,PH=[[0,'Витягніть руки з цією річчю вперед. Помітьте, де напружилося: плечі, шия, живіт?'],[13,'Не поспішайте. Згадайте, як давно ви робите це за когось.'],[22,`Подивіться подумки на цю людину і скажіть уголос: «Я втомилася робити це сама. Мені потрібна ${u?'ваша':'твоя'} допомога».`],[33,'Повільно покладіть річ на стіл або на підлогу. Не кидайте.'],[39,'Опустіть плечі. Відчуйте, що руки вільні.']];
+  $('start').onclick=()=>{clearInterval(timer);const t0=Date.now();$('start').textContent='Почати знову';const f=()=>{const s=(Date.now()-t0)/1000;$('pr').style.width=Math.min(100,s/45*100)+'%';if(s>=45){clearInterval(timer);$('ps').textContent='Готово. Тепер дайте відповідь нижче.';return}const p=PH.filter(p=>p[0]<=s).at(-1)[1];if($('ps').textContent!==p)$('ps').textContent=p};f();timer=setInterval(f,250)}}
+ if(n===4){on('t',t=>stay(()=>{S.tone=+t;S.msg=phrase()}));$('msg').oninput=e=>{S.msg=e.target.value;save()};$('cm').onclick=()=>copy($('msg').value,'msg');on('d',d=>{S.done=+d;if(!S.msg.trim())S.msg=phrase();go(5)})}
+ if(n===5){$('again').onclick=()=>{S=blank();go(0)};if($('copy'))$('copy').onclick=()=>copy(summary())}}
+const start=d=>{if(d&&d.it)S=d;draw()};
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
+}
+</script></body></html>
