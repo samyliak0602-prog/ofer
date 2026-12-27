@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<title>Чому я працюю більше, а заробляю стільки ж?</title>
+<meta name="claude:search" content="Інтерактивний розрахунок фінансової ємності українською. Людина вводить свій найменший, звичайний і найбільший дохід за місяць, перевіряє, на якій сумі з'являється напруга, проходить коротку практику і одразу бачить свій результат на малюнку банки з медом. Калькулятор, самодіагностика, тест про гроші.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Oswald:wght@500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#2A1B4D;--card:#4B2E83;--honey:#F2C14E;--ink:#FFFFFF;--soft:#E4DCF4;--light:#F1ECF9;--deep:#B98A1F;--line:#A68FD6;--btn:#F2C14E;--btnt:#2A1B4D}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:auto;padding:24px max(4vw,16px) 56px}
+h1,h2,.big{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;line-height:1.15;margin:0 0 14px;text-wrap:balance}
+h1{font-size:clamp(33px,6vw,52px)}h2{font-size:clamp(28px,5vw,40px)}h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 14px;max-width:62ch}
+.top{display:flex;gap:12px;align-items:center;font-size:15px;margin-bottom:22px;min-height:44px}
+.bar{flex:1;height:8px;background:var(--card);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--honey)}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,5vw,56px);align-items:start}
+.card{background:var(--card);border-radius:18px;padding:clamp(18px,3vw,28px);margin-bottom:18px}
+label,.lab{display:block;font-weight:700;margin-bottom:2px}.hint{display:block;color:var(--soft);font-weight:400;font-size:15px;line-height:1.4;margin-bottom:6px}
+.f{margin-bottom:18px}
+input,select,textarea{font:inherit;font-size:18px;width:100%;min-height:48px;padding:9px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+button{font:inherit;font-weight:700;min-height:50px;padding:10px 24px;border:0;border-radius:14px;background:var(--btn);color:var(--btnt);cursor:pointer}
+button.q{background:none;color:var(--ink);text-decoration:underline;font-weight:500;padding:8px 4px;min-height:44px}
+:focus-visible{outline:3px solid var(--honey);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.err{font-weight:700;margin:0 0 12px}.err:empty{display:none}
+.scale{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px;margin:8px 0}
+.scale button,.opt{background:var(--bg);color:var(--ink);border:2px solid var(--line);padding:4px}
+.ends{display:flex;justify-content:space-between;font-size:15px;gap:20px}
+.opt{display:block;width:100%;text-align:left;padding:12px 16px;margin-bottom:10px;font-weight:500}
+.chip{display:inline-block;width:auto;margin:0 6px 8px 0;min-height:44px}
+.on{background:var(--honey)!important;color:#2A1B4D!important;border-color:var(--deep)!important}
+.big{font-size:clamp(42px,10vw,80px);margin-bottom:6px;overflow-wrap:anywhere}
+.jar{container-type:inline-size;position:relative;height:390px;margin:26px 0 8px}
+.glass{position:absolute;left:0;top:0;bottom:0;width:54%;border:5px solid var(--ink);border-radius:26px 26px 38px 38px;background:var(--card);overflow:hidden}
+.jar::before{content:"";position:absolute;left:5%;width:44%;top:-24px;height:22px;background:var(--ink);border-radius:8px 8px 3px 3px}
+.base,.cap{position:absolute;left:0;right:0;transition:all .5s}.base{bottom:0;background:var(--deep)}.cap{background:var(--honey);display:grid;place-items:center;color:#2A1B4D;font-weight:700;text-align:center;line-height:1.2;overflow:hidden;font-size:16px}
+.glass::after{content:"";position:absolute;left:9%;top:8%;bottom:12%;width:7%;border-radius:20px;background:#fff;opacity:.35}
+.mk{position:absolute;left:54%;right:0;border-top:2px solid var(--ink)}
+.tag{position:absolute;left:58%;right:0;font-size:15px;line-height:1.2;background:var(--bg);padding:2px 0 2px 6px}.tag b{display:block;font-size:17px;white-space:nowrap;font-size:min(17px,calc((42cqw - 8px)/(var(--n)*.6)))}
+/* сума з валютою завжди в один рядок: --n це кількість знаків */
+.cap b{display:block;white-space:nowrap;font-size:min(16px,calc((54cqw - 24px)/(var(--n)*.6)))}
+.breath{width:190px;height:190px;border-radius:50%;background:var(--honey);color:#2A1B4D;display:grid;place-items:center;font-weight:700;font-size:20px;margin:26px auto;transform:scale(.7);text-align:center}
+.say{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:500;font-size:clamp(22px,4vw,29px);line-height:1.25;overflow-wrap:anywhere}
+.ba{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 12px;align-items:center}.ba i{display:block;height:22px;border-radius:6px;background:var(--honey)}.ba i.o{background:var(--deep)}
+.honeyc{background:var(--honey);color:#2A1B4D}
+::placeholder{color:#C9BBE8;opacity:1}small{color:var(--soft);font-size:14px;line-height:1.45;display:block;max-width:75ch}
+#jar{grid-column:2;grid-row:1/3}.first{row-gap:8px}
+@media(max-width:720px){#jar{grid-column:auto;grid-row:auto;margin-bottom:18px}.two{grid-template-columns:minmax(0,1fr)}.jar{height:300px}.scale{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main id="app"></main>
+<script>
+{
+const app=document.getElementById('app');
+const blank=()=>({step:0,cur:'грн',v:{},rate:[],stage:null,feel:null,who:null,place:null,worth:'',after:null});
+let S=blank();
+const KEY='yemnist1';
+try{const s=JSON.parse(sessionStorage.getItem(KEY));if(s&&s.v)S=s}catch(e){}
+const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}window.claude?.hot?.snapshot?.(()=>S)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const nice=n=>{if(n<=0)return 0;const m=Math.pow(10,Math.max(0,Math.floor(Math.log10(n))-1));return Math.round(n/m)*m};
+const fmt=n=>Math.round(n).toLocaleString('uk-UA').replace(/\s/g,'\u00a0')+'\u00a0'+S.cur;
+const num=s=>{const t=String(s??'').replace(/[\s\u00a0'’]/g,'').replace(',','.');return t===''||!isFinite(t)||+t<0?null:+t};
+
+/* ---------- розрахунок ---------- */
+function ladder(v){const lo=v.usual;let top=Math.max(v.want,v.ceil*1.3);if(top<lo*1.5)top=lo*1.5;
+  return [0,1,2,3,4].map(i=>i?nice(lo*Math.pow(top/lo,i/4)):lo)}
+/* сума, на якій напруга доходить до 5 з 10 */
+function calm(l,r){for(let i=0;i<r.length;i++)if(r[i]>=5){if(!i)return{kind:'low',sum:l[0]};
+    return{kind:'mid',sum:nice(l[i-1]+(5-r[i-1])/(r[i]-r[i-1])*(l[i]-l[i-1]))}}
+  return{kind:'high',sum:l[r.length-1]}}
+function testIdx(r){const i=r.findIndex(x=>x>=5);return i<0?r.length-1:i}
+function calc(S){const v=S.v,l=ladder(v),i=testIdx(S.rate),before=calm(l,S.rate);
+  const r2=S.rate.slice();r2[i]=S.after;const after=calm(l,r2);
+  /* наступний рівень: не вище за спокійну суму і не вище за вже досягнуту стелю */
+  const lo=nice(v.usual*1.1),hi=Math.max(v.ceil,nice(v.usual*1.2));
+  let next=before.kind==='low'?lo:Math.min(hi,Math.max(lo,before.sum));
+  if(v.want>v.usual&&next>v.want)next=v.want;
+  return{cap:v.ceil-v.floor,ratio:v.ceil/v.floor,l,i,before,after,next,keep:v.keep/v.usual,floor2:Math.min(Math.max(nice(v.floor*1.1),v.floor),v.usual)}}
+
+/* ---------- банка ---------- */
+const amt=n=>{const t=fmt(n);return`<b style="--n:${t.length}">${t}</b>`};
+function jar(v,extra){const have=v.floor!=null&&v.ceil!=null&&v.ceil>v.floor;
+  const f=have?v.floor:30,c=have?v.ceil:78,marks=[['найменший дохід',f],['найбільший дохід',c]];
+  if(have&&v.usual>f*1.02&&v.usual<c*.98)marks.push(['звичайний дохід',v.usual]);
+  (extra||[]).forEach(m=>marks.push(m));
+  const max=Math.max(...marks.map(m=>m[1]))*(have?1.12:1.28),H=innerWidth<=720?300:390;
+  marks.sort((a,b)=>a[1]-b[1]);let last=-99;
+  const tags=marks.map(([n,x])=>{const y=x/max*H;let t=Math.max(y-20,last+44);last=t;return[n,x,y,t]});
+  const over=Math.max(0,last+42-H);if(over)for(let k=tags.length-1,lim=H-42;k>=0;k--){tags[k][3]=Math.min(tags[k][3],lim);lim=tags[k][3]-44}
+  return`<div class="jar" role="img" aria-label="Банка з медом: темний мед показує найменший дохід, світлий мед показує фінансову ємність, тобто різницю між найменшим і найбільшим доходом">
+  <div class="glass"><div class="base" style="height:${f/max*100}%"></div><div class="cap" style="bottom:${f/max*100}%;height:${(c-f)/max*100}%"><span>${have?((c-f)/max*H<44?'':((c-f)/max*H<70?'':'фінансова<br>')+'ємність'+amt(c-f)):'ваша<br>фінансова<br>ємність'}</span></div></div>
+  ${tags.map(t=>`<div class="mk" style="bottom:${t[2]}px;right:${43}%"></div><div class="tag" style="bottom:${t[3]}px">${t[0]}${have?amt(t[1]):''}</div>`).join('')}</div>`}
+
+/* ---------- тексти ---------- */
+/* назва етапу, ситуація, що дає звичне, крок, як може бути інакше */
+const STAGES=[
+ ['Захотіти','Хочу заробляти більше. А коли питають, скільки саме, кажу: «Ну, щоб вистачало».','Поки суми немає, ніхто не скаже: «Ого, а не забагато?» І розчаровуватися немає в чому.',n=>`Запишіть: «Я хочу заробляти ${n} на місяць. Перше, що я куплю собі на ці гроші: …». Покладіть записку там, де побачите її завтра зранку.`,'Знатимете свою суму. І зможете спокійно вирішити, як до неї йти, а не просто бігти швидше.'],
+ ['Дозволити собі','Чую, скільки заробляє колега, і думаю: «Ну, то ж вона. А я ще трохи повчуся».','Вчитися безпечніше. Поки ви вчитеся, не треба показувати себе і чути чужу оцінку.',n=>`Випишіть три речі, які ви вмієте і за які вам уже платили або дякували. Під ними напишіть: «Тому ${n} на місяць для мене нормальна сума». Прочитайте вголос.`,'Спиратиметеся на те, що вже вмієте, і не чекатимете ще одного сертифіката, щоб попросити за свою роботу більше.'],
+ ['Притягнути','Мене питають, скільки я хочу за свою роботу. І я називаю менше, ніж думала.','Ніхто не скаже: «А ви не забагато хочете?» Усім зручно. Крім вас.',n=>'Скажіть уголос перед дзеркалом: «Моя робота коштує стільки-то». І помовчіть три секунди, нічого не додавайте. А потім попросіть про розмову ту людину, від якої залежить ваша оплата, і так само спокійно назвіть їй свою суму.','Назвете свою суму і не виправдовуватиметеся. І ввечері не злитиметеся на себе за те, що знову погодилися на менше.'],
+ ['Не злити','Щойно з\'являються гроші, вони комусь дуже потрібні: дітям, рідним. Або йдуть на ще одне навчання. А собі нічого не лишається.','Ви всім допомогли, вам вдячні. І ніхто не скаже, що ви думаєте тільки про себе.',n=>'Коли отримаєте наступні гроші, того самого дня відкладіть невелику суму на окремий рахунок. Собі. Нехай вона буде зовсім маленька: так ви звикаєте, що частина грошей лишається у вас.','Матимете свої гроші на слабкий місяць. І не хапатиметеся за кожну додаткову роботу, бо «раптом не вистачить».'],
+ ['Проявитися','Роблю свою роботу добре, але мовчу про це. А помічають тих, хто про себе говорить.','Поки вас не видно, вас ніхто не критикує. І ніхто не скаже: «Дивись, яка розумна».',n=>'Розкажіть про одну свою роботу: як було, що ви зробили і що змінилося. На робочій зустрічі або в дописі. Без імен і без ідеального тексту.','Про вашу роботу знатимуть ті, хто готовий за неї платити. І не доведеться сидіти й чекати, чи хтось вас помітить.'],
+ ['Змінитися','Був вдалий місяць, я видихнула. А потім усе знову як було.','Там, де все як було, знайомо: та сама сума, ті самі люди. Нікому не треба пояснювати, що у вас змінилося.',n=>'Оберіть одне, на що ви більше не погоджуєтеся: замала оплата, безкоштовна робота або понаднормові. Скажіть про своє рішення комусь із близьких.','У слабкий місяць вам буде спокійніше, бо ви вже вирішили, на яку оплату і яку роботу не погоджуєтеся.']];
+const WHO=[['мамі','Мамо, я'],['татові','Тату, я'],['партнерові','Кохана людино, я'],['рідним','Рідні мої, я'],['подругам','Подруги мої, я'],['колегам','Колеги, я'],['нікому','Я']];
+const whoEnd=k=>k===6?'І це нормально':k===5?'І ми далі добре працюємо разом':`І ми з ${k>2?'вами':'тобою'} лишаємося близькими`;
+const FEEL=[['Сором','«Хто я така, щоб стільки заробляти?»','сором','Коли заробляєте менше, нікому не треба пояснювати, за що вам стільки платять. Так спокійніше.'],['Страх','«Дізнаються, скільки я заробляю, і засудять. Або погоджуся і не впораюся»','страх','Коли сума невелика, вас не помічають. Нема за що засуджувати, нема чого втрачати. Так спокійніше.'],['Провина','«Як я можу стільки заробляти, коли людям і так важко?»','провину','Коли просите менше, вами задоволені і на роботі, і вдома. Тільки на себе вже не лишається ні сил, ні грошей.'],['Нічого з цього','','']];
+const PLACES=['горло','груди','живіт','плечі','голова','ніде не відчуваю'];
+const tens=[...Array(11).keys()];
+const scale=sel=>`<div class="scale">${tens.map(i=>`<button data-r="${i}" class="${sel===i?'on':''}" aria-label="${i} з 10">${i}</button>`).join('')}</div><div class="ends"><span>0: спокійно</span><span>10: дуже напружено</span></div>`;
+const NAMES=['Ваші цифри','Більші суми','Ваша ситуація','Практика','Результат'];
+
+/* ---------- екрани ---------- */
+let timer=null;
+const field=(id,t,h,opt)=>`<div class="f"><label for="${id}">${t}</label><span class="hint">${h}</span><input id="${id}" inputmode="numeric" autocomplete="off" value="${S.v[id]??''}" ${opt?'placeholder="можна пропустити"':''}></div>`;
+const V=[
+()=>`<div class="two first"><div><h1>Чому я працюю більше, а заробляю стільки ж?</h1>
+<p>Навчань більше, роботи більше, втоми більше. А сума наприкінці місяця та сама. Знайомо?</p>
+<p>Подивімося на вашу фінансову ємність. Звучить складно, а по суті це різниця між тим, скільки ви заробляєте в найслабший місяць і в найкращий.</p>
+<p><b>За 10–15 хвилин ви:</b></p><ul style="margin:0 0 14px;padding-left:20px"><li style="margin-bottom:6px">побачите, від якої суми вам стає ніяково;</li><li style="margin-bottom:6px">зрозумієте, чому дохід знову повертається до звичної суми;</li><li style="margin-bottom:6px">зробите коротку практику, щоб спокійніше думати про більші гроші;</li><li style="margin-bottom:6px">матимете свій крок на сьогодні, щоб спокійно говорити про гроші за свою роботу.</li></ul><p>Вчити нічого не треба.</p></div><div id="jar">${jar(S.v)}</div>
+<div><div class="card"><div class="f"><label for="cur">Валюта</label><select id="cur">${['грн','€','$','zł'].map(c=>`<option ${c===S.cur?'selected':''}>${c}</option>`).join('')}</select></div>
+${field('floor','Ваш найменший дохід за місяць','Скільки ви заробляєте навіть у найслабший місяць.')}
+${field('usual','Ваш звичайний дохід за місяць','Скільки в середньому виходило за останні пів року. Можна приблизно.')}
+${field('ceil','Ваш найбільший дохід за місяць','Скільки ви заробили у свій найкращий місяць.')}
+${field('keep','Скільки грошей у вас лишається','Те, що ви не витратили до кінця звичайного місяця. Якщо нічого, поставте 0.')}
+${field('want','Скільки ви хочете заробляти за місяць','Напишіть першу суму, яка спала на думку.')}
+${field('price','Ціна однієї вашої послуги','Для тих, хто продає свої послуги. Якщо ви в наймі, пропустіть.',1)}
+<p class="err" id="err" role="alert"></p><button id="go">Далі</button></div>
+<small>Цифри нікуди не надсилаються: вони лишаються у вашому браузері.</small></div></div>`,
+()=>{const l=ladder(S.v),i=S.rate.length;return`<h2>Уявіть, що ви заробляєте стільки щомісяця</h2><p>Кінець місяця, ви відкриваєте застосунок банку, а там ця сума. І так щомісяця. Вам спокійно чи якось напружено? Оцініть напругу від 0 до 10. Ставте першу цифру, яка спала на думку.</p>
+<div class="card"><p>Сума ${i+1}. Усього їх буде не більше п'яти.</p><div class="big">${fmt(l[i])}</div><p>${i?'щомісяця':'щомісяця. Це ваш звичайний дохід, з нього починаємо.'}</p>${scale()}</div>`},
+()=>`<h2>Що з цього найбільше про вас?</h2><p>Оберіть одну ситуацію. Поганих відповідей тут немає.</p>${STAGES.map((s,i)=>`<button class="opt ${S.stage===i?'on':''}" data-s="${i}">${s[1]}</button>`).join('')}`,
+()=>{const l=ladder(S.v),i=testIdx(S.rate),sum=fmt(l[i]),w=WHO[S.who];return`<h2>Коротка практика із сумою ${sum}</h2>
+<p>Ви оцінили напругу від цієї суми на ${S.rate[i]} з 10. Зробіть практику, вона займе кілька хвилин, а потім оцініть напругу ще раз. Так ви побачите, чи стало спокійніше. Якщо стане неприємно, зупиніться, подивіться навколо і назвіть п'ять предметів, які бачите.</p>
+<div class="card"><h3>Що ви відчуваєте, коли уявляєте дохід ${sum}?</h3><p>Оберіть те, що найбільше схоже на вас.</p>${FEEL.map((p,k)=>`<button class="opt ${S.feel===k?'on':''}" data-f="${k}"><b>${p[0]}</b>${p[1]?'<br>'+p[1]:''}</button>`).join('')}</div>
+<div class="card"><h3>Де в тілі ви відчуваєте напругу?</h3><p>Оберіть місце і покладіть туди долоню.</p>${PLACES.map((p,k)=>`<button class="opt chip ${S.place===k?'on':''}" data-p="${k}">${p}</button>`).join('')}</div>
+<div class="card"><h3>Кому вам було б незручно сказати, що ви заробляєте ${sum}?</h3><p>Уявіть родинний стіл або каву з подругою. Хто перший спав на думку?</p>${WHO.map((p,k)=>`<button class="opt chip ${S.who===k?'on':''}" data-w="${k}">${p[0]}</button>`).join('')}
+${w?`<p style="margin-top:12px">Скажіть уголос, повільно, двічі:</p><p class="say">«${w[1]} заробляю ${sum}. ${whoEnd(S.who)}».</p>`:''}</div>
+<div class="card"><h3><label for="worth">За що вам платять ці гроші?</label></h3><p>Подумайте, що корисного люди отримують від вашої роботи. Допишіть речення: «Завдяки мені люди отримують…»</p><textarea id="worth" rows="2" maxlength="200" placeholder="до прикладу: порядок у документах і спокій">${esc(S.worth)}</textarea>
+<p class="say" id="wsay" style="margin-top:12px">${S.worth?`Прочитайте вголос: «Мені платять ${sum}, бо завдяки мені люди отримують ${esc(S.worth)}».`:''}</p></div>
+<div class="card" style="text-align:center"><h3>Подихайте спокійно одну хвилину</h3><p style="margin-inline:auto">Дивіться на суму в колі. Коло підкаже, коли вдихати, а коли видихати.</p><div class="breath" id="br">${sum}</div><button id="start">Почати хвилину</button></div>
+<div class="card"><h3>Знову уявіть, що заробляєте ${sum} щомісяця. Яка напруга тепер?</h3><p>Ставте так, як відчуваєте. Правильної відповіді немає.</p>${scale(S.after)}</div>`},
+()=>result()];
+
+const times=n=>n%10===1&&n%100!==11?'раз':n%10>1&&n%10<5&&(n%100<12||n%100>14)?'рази':'разів';
+function result(){const v=S.v,R=calc(S),t=fmt(R.l[R.i]),b=S.rate[R.i],a=S.after,st=STAGES[S.stage];
+const width=R.ratio<1.5?'Ваш найменший і найбільший дохід мало відрізняються. Заробіток стабільний, але навіть у найкращий місяць зростає небагато. Так часто буває на фіксованій зарплаті.':R.ratio>4?'Ваш дохід дуже стрибає: у найкращий місяць ви заробляєте в кілька разів більше, ніж у найслабший. Тому зараз важливіше підтягнути слабкі місяці, ніж ставити новий рекорд.':'Ви вже вмієте заробляти помітно більше, ніж у слабкий місяць. Щоб дохід виріс надовго, мають ставати кращими і вдалі місяці, і слабкі.';
+const kp=Math.round(R.keep*100);
+const keep=v.keep===0?'Зараз ви витрачаєте все, що заробляєте. Якщо грошей ледь вистачає на необхідне, не сваріть себе за це: по суті, дохід поки замалий для ваших витрат. Тоді почніть із того, щоб підняти найменший дохід.':kp<1?'Наприкінці місяця у вас майже нічого не лишається. Почніть із малого: відкладіть хоча б невелику суму, щойно отримаєте гроші.':`Наприкінці місяця у вас лишається ${kp}% доходу. Це гроші, які ви вже вмієте зберегти.`;
+const k=R.before;
+const inner=k.kind==='low'?`Напруга з'являється вже на вашому звичайному доході. Схоже, навіть ті гроші, які ви заробляєте зараз, даються вам непросто. Спершу варто відчути спокій із цією сумою, а потім іти до більшої.`
+:k.kind==='high'?`Навіть коли ви уявляєте ${fmt(k.sum)} на місяць, вам досить спокійно. Схоже, заробляти більше вам заважає не напруга. Перевірте прості речі: чи давно ви просили більше, чи знають люди, що саме ви вмієте, і чи не погоджуєтеся ви на менше просто за звичкою.`
+:k.sum<v.ceil*.95?`Вам спокійно, поки дохід не більший за ${fmt(k.sum)}. А в найкращий місяць ви заробляєте ${fmt(v.ceil)}. Тобто заробити більше ви вмієте, але з такими грошима вам неспокійно. Часто саме вони витрачаються найшвидше.`
+:k.sum>v.ceil*1.05?`Вам спокійно з доходом приблизно до ${fmt(k.sum)}. Це більше, ніж ви заробляли в найкращий місяць (${fmt(v.ceil)}). Тобто думка про більші гроші вас не лякає. Тепер потрібні дії, які їх принесуть.`
+:`Напруга з'являється приблизно на сумі ${fmt(k.sum)}. Це майже стільки, скільки ви заробляєте в найкращий місяць. Схоже, щойно ви доходите до цієї суми, стає неспокійно, і далі дохід не росте.`;
+const shift=a<b?`Напруга була ${b}, стала ${a}. Сума та сама, а вам із нею вже спокійніше. Повторіть практику завтра і перевірте, чи спокій зберігся.`:a===b?(b<5?`Напруга була ${b} і такою лишилася. Вона невелика, вам із цією сумою досить спокійно.`:`Напруга була ${b} і такою лишилася. І це окей: якщо тема болюча, одного разу замало. Поверніться до практики іншим днем.`):`Напруга була ${b}, стала ${a}. І це окей, так буває, коли торкаєшся болючої теми. На сьогодні досить, поверніться до практики іншим днем.`;
+const d=R.next-v.usual;
+const step=v.price?`Це на ${fmt(d)} більше, ніж ви зазвичай заробляєте. Щоб отримати цю суму, потрібно продати вашу послугу за ${fmt(v.price)} ще приблизно ${Math.ceil(d/v.price)} ${times(Math.ceil(d/v.price))} на місяць. Або лишити стільки ж клієнтів і підняти ціну до ${fmt(nice(v.price*R.next/v.usual))}.`:`Це на ${fmt(d)} більше, ніж ви зазвичай заробляєте. Тепер у вас є точна цифра для розмови про підвищення або для пошуку додаткового заробітку.`;
+const extra=[];if(k.kind==='mid'&&Math.abs(k.sum-v.ceil)>v.ceil*.05)extra.push(['спокійно до',k.sum]);
+return`<div class="two"><div><h2>Ваша фінансова ємність</h2><div class="big" id="cap">${fmt(R.cap)}</div><p>Це різниця між вашим найменшим доходом за місяць (${fmt(v.floor)}) і найбільшим (${fmt(v.ceil)}).</p><p>${width}</p><p>${keep}</p></div><div>${jar(v,extra)}</div></div>
+<div class="card"><h2>Від якої суми вам неспокійно</h2><p>${inner}</p></div>
+<div class="card"><h2>Чи допомогла практика</h2><p>Ваша напруга, коли ви уявляєте дохід ${t}:</p><div class="ba"><span>до</span><i class="o" style="width:${Math.max(2,b*10)}%"></i><b>${b}</b><span>після</span><i style="width:${Math.max(2,a*10)}%"></i><b>${a}</b></div><p style="margin-top:14px">${shift}</p></div>
+<div class="card"><h2>Ваша наступна сума: ${fmt(R.next)} на місяць</h2><p>${step}</p><p>${R.floor2>v.floor?`А в слабкий місяць спробуйте заробляти не менше ніж ${fmt(R.floor2)}`:`А в слабкий місяць важливо не опускатися нижче ${fmt(R.floor2)}`}. Подумайте, від чого для цього варто відмовитися: до прикладу, від роботи, за яку вам не доплачують.</p><h3>Ваша ситуація</h3><p>${st[1]}</p><p><b>Чому вам так спокійніше?</b> ${st[2]}</p><p><b>Що ви отримаєте, коли зробите інакше?</b> ${st[4]}</p><p><b>Зробіть це сьогодні або завтра.</b> ${st[3](fmt(R.next))}</p><div class="row"><button id="copy">Скопіювати мій результат</button><span id="ok" role="status"></span></div></div>
+<div class="card honeyc"><h2>Що вам дає звична сума</h2><p>Якщо дохід довго той самий, по суті, він вам щось дає. Що саме? Не треба просити більше і чути «ні». Ніхто не скаже: «Дивись, яка стала». Рідним не треба нічого пояснювати. Це не лінь. Так ви бережете себе від сорому, страху й провини.</p>${S.feel!=null&&S.feel<3?`<p><b>Ви відчули ${FEEL[S.feel][2]}:</b> ${FEEL[S.feel][1]}${S.feel===1?'.':''} ${FEEL[S.feel][3]}</p>`:''}<p>Тільки платите ви за це дорого: втомою, злістю на себе і думкою «я ж стільки вчилася».</p><h3 style="margin-top:22px">Що болить, те й подивимося</h3><p>Може, це про вас:</p><ul style="margin:0 0 14px;padding-left:20px"><li style="margin-bottom:6px">«Працюю більше, а грошей стільки ж. Куди все дівається?»</li><li style="margin-bottom:6px">«Хочу попросити більше, а слова застрягають у горлі. Раптом скажуть, що забагато хочу?»</li><li style="margin-bottom:6px">«Стільки вчилася, а здається, що ще рано».</li><li style="margin-bottom:6px">«Увечері сил немає вже ні на що, навіть на себе».</li></ul><p><b>Із цим можна прийти до мене на особисту консультацію.</b> Візьмемо одну ситуацію з грошима, яка болить найбільше, і подивимося, де вона почалася. Буває, що в родині про гроші говорили пошепки або зі сваркою. А буває, що колись у дитинстві ми почули «не висовуйся» і досі слухаємося.</p><p><b>Що ви отримаєте:</b></p><ul style="margin:0 0 14px;padding-left:20px"><li style="margin-bottom:6px">Назвете свою суму і замовкнете. Без виправдань і без «ну, можна й менше».</li><li style="margin-bottom:6px">Братимете гроші за свою роботу спокійно, без думки «хто я така».</li><li style="margin-bottom:6px">Скажете «ні» роботі, за яку не доплачують, і не прокручуватимете це пів ночі.</li><li style="margin-bottom:6px">Покажете те, що вже вмієте, і не чекатимете ще одного сертифіката.</li><li style="margin-bottom:6px">Матимете ввечері сили на себе. І відпочинете без думки, що гаєте час.</li></ul><p><b>А глибше:</b></p><ul style="margin:0 0 14px;padding-left:20px"><li style="margin-bottom:6px">Побачите, де у вашому ставленні до грошей справді ваше, а де мамин страх чи бабусине «не висовуйся». І зможете інакше, не перестаючи їх любити.</li><li style="margin-bottom:6px">Відчуєте свою цінність, навіть коли вам відмовляють. І якщо раніше вас цінували за те, що ви на все погоджуєтеся, то тепер вибиратимуть за те, що ви вмієте.</li><li style="margin-bottom:6px">Повернете собі себе: свої вечори, свої бажання, своє «я так хочу».</li></ul><p>І тоді ви робитимете свою роботу в кайф, а не на останніх силах.</p><p><b>Як це відбувається.</b> Зустрічаємося в Zoom приблизно на півтори години. Я працюю через проєктивні методики за допомогою метафоричних карт. Тільки ви, я і ваша підсвідомість. І ви побачите те, що словами пояснити важко.</p><p>Хочете назвати ціну за свій продукт, а в горлі ком. Або йдете до керівника говорити про зарплату, усю дорогу повторюєте потрібну фразу, а в кабінеті кажете: «Та ні, усе добре». Або хочете вийти в прямий ефір чи зняти рілс. Телефон уже стоїть, а натиснути кнопку страшно: що люди скажуть? Ви знаєте, що сказати, а сказати не можете. Тому на зустрічі не буде теорії. Ми попрацюємо саме з цим комом у горлі, щоб ви назвали свою суму і спокійно показалися людям. А значить, змогли заробляти. Бо гроші у людей. Ці півтори години будуть тільки про вас.</p><p><b>Скільки зустрічей потрібно?</b> Залежить від того, на яку глибину ви готові піти. Уже одна зустріч допоможе вирішити одну конкретну проблему, до прикладу страх попросити більше. Часом достатньо однієї-двох. А якщо ви хочете серйозних, кардинальних змін, то, швидше за все, це буде довша робота, крок за кроком. Деталі розповім у директі.</p><p><b>Напишіть мені в директ слово «КОНСУЛЬТАЦІЯ» і додайте свій результат.</b> Вартість зустрічі 150 євро. Я відповім, і ми домовимося про зручний для вас час. Залишилися питання? Пишіть їх туди ж.</p></div>
+<div style="text-align:center;margin:28px 0"><svg width="104" aria-hidden="true" style="display:block;margin:0 auto 12px;height:auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100"><defs><linearGradient id="lsA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7D77F"/><stop offset="1" stop-color="#B58CE6"/></linearGradient><linearGradient id="lsB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7D77F"/><stop offset="1" stop-color="#B58CE6"/></linearGradient></defs><path d="M58 48 C 40 10, 8 4, 6 26 C 4 44, 30 52, 58 50 Z" fill="url(#lsB)"/><path d="M62 48 C 80 10, 112 4, 114 26 C 116 44, 90 52, 62 50 Z" fill="url(#lsA)"/><path d="M58 52 C 34 56, 22 76, 34 86 C 44 94, 56 74, 58 56 Z" fill="url(#lsB)" opacity=".85"/><path d="M62 52 C 86 56, 98 76, 86 86 C 76 94, 64 74, 62 56 Z" fill="url(#lsA)" opacity=".85"/><rect x="57" y="34" width="6" height="50" rx="3" fill="#F2C14E"/><path d="M59 35 C 54 22, 50 18, 44 16 M61 35 C 66 22, 70 18, 76 16" stroke="#F2C14E" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><p style="margin:0;text-wrap:balance">В любові та з вірою тримаймося в гаразді<br><b>Леся Самуляк</b></p></div>
+<small>Цей розрахунок допомагає краще зрозуміти себе, але не є науковим тестом, фінансовою порадою чи психотерапією і не обіцяє певного доходу.</small>
+<p style="margin-top:16px"><button class="q" id="again">Пройти спочатку</button></p>`}
+
+function summary(){const R=calc(S),v=S.v;return`Моя фінансова ємність: ${fmt(R.cap)}\nНайменший дохід за місяць: ${fmt(v.floor)}, найбільший: ${fmt(v.ceil)}\nНапруга від суми ${fmt(R.l[R.i])}: була ${S.rate[R.i]}, стала ${S.after}${S.feel!=null&&S.feel<3?'\nЩо я відчуваю: '+FEEL[S.feel][2]:''}\nМоя ситуація: ${STAGES[S.stage][1]}\nМоя наступна сума: ${fmt(R.next)} на місяць`}
+
+function readForm(){for(const id of['floor','usual','ceil','keep','want','price'])S.v[id]=num(document.getElementById(id).value);S.cur=document.getElementById('cur').value}
+function check(v){for(const[k,n]of[['floor','найменший дохід'],['usual','звичайний дохід'],['ceil','найбільший дохід'],['keep','суму, яка у вас лишається (можна 0)'],['want','суму, яку хочете заробляти']])if(v[k]==null)return[k,`Впишіть цифрами ${n}.`];
+ if(v.floor<=0)return['floor','Найменший дохід має бути більшим за нуль. Якщо бувають місяці без доходу, впишіть найменшу суму, яку все одно знаходите на життя.'];
+ if(v.usual<v.floor)return['usual','Звичайний дохід вийшов меншим за найменший. Перевірте ці дві суми.'];
+ if(v.ceil<v.usual)return['ceil','Найбільший дохід вийшов меншим за звичайний. Впишіть, скільки ви заробили в найкращий місяць.'];
+ if(v.ceil<=v.floor)return['ceil','Найменший і найбільший дохід однакові. Згадайте найкращий місяць: може, була премія або підробіток.'];
+ if(v.keep>v.usual)return['keep','Лишається більше, ніж ви заробляєте. Перевірте цю суму.'];return null}
+
+function go(n){clearInterval(timer);S.step=n;save();draw();scrollTo(0,0)}
+function draw(){const n=S.step;app.innerHTML=`<div class="top">${n?'<button class="q" id="back">Назад</button>':''}<div class="bar"><i style="width:${(n+1)*20}%"></i></div><span>${n+1} з 5: ${NAMES[n]}</span></div>`+V[n]();
+ const $=i=>document.getElementById(i);
+ if(n)$('back').onclick=()=>{if(n===1&&S.rate.length){S.rate.pop();save();draw()}else{if(n===2)S.rate.pop();go(n-1)}};
+ if(n===0){for(const e of app.querySelectorAll('input,select'))e.oninput=()=>{readForm();save();$('jar').innerHTML=jar(S.v);$('err').textContent=''};
+  $('go').onclick=()=>{readForm();const e=check(S.v);if(e){$('err').textContent=e[1];$(e[0]).focus();return}S.rate=[];S.after=null;go(1)}}
+ if(n===1)app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{S.rate.push(+b.dataset.r);S.after=null;if(S.rate.length===5||S.rate.at(-1)>=7)go(2);else go(1)});
+ if(n===2)app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{S.stage=+b.dataset.s;go(3)});
+ if(n===3){const keepY=f=>{const y=scrollY;clearInterval(timer);f();save();draw();scrollTo(0,y)};
+  app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>keepY(()=>S.place=+b.dataset.p));
+  app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>keepY(()=>S.feel=+b.dataset.f));
+  app.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>keepY(()=>S.who=+b.dataset.w));
+  $('worth').oninput=e=>{S.worth=e.target.value.trim().replace(/[.!]+$/,'');save();$('wsay').textContent=S.worth?`Прочитайте вголос: «Мені платять ${fmt(ladder(S.v)[testIdx(S.rate)])}, бо завдяки мені люди отримують ${S.worth}».`:''};
+  $('start').onclick=()=>{clearInterval(timer);const br=$('br'),sum=fmt(ladder(S.v)[testIdx(S.rate)]),t0=Date.now();$('start').textContent='Почати знову';
+   const f=()=>{const s=(Date.now()-t0)/1000;if(s>=60){clearInterval(timer);br.style.transform='scale(.85)';br.innerText=sum+'\nготово';return}
+    const inh=s%10<4;br.style.transition=`transform ${inh?4:6}s ease-in-out`;br.style.transform=inh?'scale(1)':'scale(.7)';br.innerText=sum+'\n'+(inh?'вдих':'видих')};f();timer=setInterval(f,200)};
+  app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{S.after=+b.dataset.r;go(4)})}
+ if(n===4){$('again').onclick=()=>{S=blank();go(0)};
+  $('copy').onclick=async()=>{const t=summary();try{await navigator.clipboard.writeText(t);$('ok').textContent='Скопійовано'}catch(e){let x=$('txt');if(!x){x=document.createElement('textarea');x.id='txt';x.rows=6;x.readOnly=true;$('copy').parentNode.after(x)}x.value=t;x.select();$('ok').textContent='Виділіть текст і скопіюйте'}}}}
+const start=d=>{if(d&&d.v)S=d;draw()};
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
+}
+</script></body></html>
